@@ -1,0 +1,75 @@
+Introduction to Haskell: Functional Programming
+
+Chapter 1: Haskell Basics
+
+Haskell is a pure functional programming language.    This language supports lazy evaluation,	static typing and automatic type inference. Programming in Haskell requires deep understanding of mathematical concepts.
+
+The main characteristics of the language include:
+- Pure functions without side effects
+- Immutable data and structures
+- Lazy evaluation of expressions
+- Powerful type system
+
+Chapter 2: Functions and Types
+
+A function in Haskell is defined through type signature and implementation.		For example,  a function for adding two numbers can be written as: add x y = x + y. Types provide safety	at compile time.
+
+Polymorphism allows writing generic functions.  Parametric polymorphism is the foundation  of many abstractions. Type classes provide the ability to overload operators and functions for different data types.
+
+Chapter 3: Lists and Recursion
+
+The list is a fundamental data structure.   Recursive functions naturally process lists:  pattern matching extracts the head and tail of the list. The map function applies an operation to each element.
+
+Example of a recursive function for computing list length:
+length [] = 0
+length (x:xs) = 1 + length xs
+
+Higher-order functions like filter and fold provide powerful abstraction mechanisms.  Function composition enables building complex operations from simple ones.
+
+Chapter 4: Monads and IO
+
+Monads encapsulate computations with context.		The IO monad allows performing input-output operations,	preserving function purity. The Maybe monad represents computations that may fail.
+
+The sequence of IO actions is executed through do-notation. The return function wraps a value in a monad. The bind operator (>>=) connects monadic computations together.
+
+Understanding monads requires grasping the concept of computational context.  Monad laws ensure consistent behavior across different monad instances.
+
+Chapter 5: Lazy Evaluation
+
+Haskell uses lazy evaluation strategy by default.    Expressions are computed only when their value is needed.  This allows working with infinite data structures,  such as infinite lists.
+
+Example of infinite list:
+ones = 1 : ones
+naturals = [1..]
+
+Computation is deferred until the moment of actual value usage. This improves efficiency and allows elegant solutions to complex problems.
+
+Thunks are unevaluated expressions that represent suspended computations.  Strictness analysis optimizes performance by identifying values that should be evaluated eagerly.
+
+Chapter 6: Functors and Applicatives
+
+A functor is a type with an fmap operation.   This operation allows applying a function to a value in context. List, Maybe, Either - all are functors.
+
+The applicative functor extends the functor concept.  It adds the ability to apply functions in context to values in context. The operators <$> and <*> make code more expressive and compact.
+
+Applicative functors provide a middle ground between functors and monads.  They support independent computations while maintaining computational structure.
+
+Chapter 7: Advanced Type System
+
+Haskell's type system includes algebraic data types and pattern matching.  Algebraic data types combine product types and sum types into unified definitions.
+
+Generalized algebraic data types extend standard ADTs with more precise type information.  Type families enable type-level programming and compile-time computation.
+
+Existential types allow hiding type information while preserving type safety.  Phantom types use type parameters that don't appear in data constructors for additional compile-time guarantees.
+
+Chapter 8: Performance and Optimization
+
+Understanding strictness and laziness is crucial for performance optimization.    The bang pattern forces strict evaluation of function arguments.  Seq and deepseq functions control evaluation order explicitly.
+
+Profiling tools help identify performance bottlenecks in Haskell programs.  Space leaks occur when thunks accumulate without being evaluated.
+
+Fusion optimization combines multiple list traversals into a single pass.  Stream fusion and foldr/build fusion eliminate intermediate data structures.
+
+Conclusion
+
+Haskell offers a unique approach to programming through mathematical abstractions.		Studying functional programming develops new thinking and code understanding. Types,  purity and composition are the foundation of reliable software.
